@@ -1,0 +1,168 @@
+// ============================================================
+// PARVA GROUP BRAND BOOK — brand data
+// Edit this file to change company details, colours or taglines.
+// ============================================================
+window.BRAND = {
+  group: {
+    name: 'Parva Group',
+    founded: '2023',
+    hq: 'Dubai, UAE',
+    markets: 'UAE and India',
+    tagline: 'Creating Value. Building Trust. Securing Futures.',
+    lines: [
+      'One Group. Multiple Possibilities.',
+      'Different strengths. One shared purpose.',
+      'One Group. One Vision. Endless Possibilities.',
+      'Together, We Build What Comes Next.',
+    ],
+    about:
+      'Established in 2023 and headquartered in Dubai, Parva Group is a diversified business group operating across the UAE and India. With expertise spanning real estate, financial education, security and business engagement, the group brings together specialized capabilities under one shared vision.',
+    vision:
+      'To become a trusted and respected business group that creates opportunities, empowers people and contributes to sustainable growth across industries.',
+    mission:
+      'To deliver meaningful solutions through specialized businesses while building lasting relationships founded on integrity, expertise and excellence.',
+    values: ['Integrity', 'Trust', 'Innovation', 'Excellence', 'Accountability', 'Commitment'],
+    foundation: [
+      { icon: 'chart', title: 'Creating meaningful opportunities' },
+      { icon: 'people', title: 'Empowering individuals and businesses' },
+      { icon: 'hand', title: 'Developing long-term partnerships' },
+      { icon: 'leaf', title: 'Delivering sustainable value' },
+    ],
+    priorities: [
+      { n: '01', title: 'Strengthen our foundation', text: 'Continue developing our core businesses through better service quality and operational excellence.' },
+      { n: '02', title: 'Expand our reach', text: 'Build stronger professional networks, market relationships and strategic partnerships across the UAE and India.' },
+      { n: '03', title: 'Advance digital capabilities', text: 'Develop technology-led solutions that support business efficiency and client experience.' },
+      { n: '04', title: 'Create sustainable value', text: 'Focus on responsible growth, trusted relationships and long-term business development.' },
+    ],
+    pillars: [
+      { title: 'Specialized expertise', text: 'Distinct businesses built around clearly defined industries and service areas.' },
+      { title: 'Cross-border perspective', text: 'Operations and professional relationships connecting the UAE and India.' },
+      { title: 'Client-centric thinking', text: 'Understanding individual and business requirements beyond immediate transactions.' },
+      { title: 'Long-term relationships', text: 'A focus on trust, transparency and sustainable collaboration.' },
+      { title: 'Forward-looking approach', text: 'Continuously improving services, technology and business capabilities.' },
+    ],
+    contact: { email: 'hr@parvarealty.ae', website: 'parvarealty.ae' }, // TODO: confirm brand contact email,
+  },
+
+  // Logo files live in assets/logos/<slug>-<variant>.png
+  // logo:false => logo not received yet (shows "awaited" card)
+  companies: [
+    {
+      slug: 'parva-group',
+      name: 'Parva Group',
+      short: 'PG',
+      role: 'Parent company',
+      sector: 'Diversified business group',
+      tagline: 'Creating Value. Building Trust. Securing Futures.',
+      description: 'The parent brand that brings every Parva business together under one shared vision across the UAE and India.',
+      offerings: ['Group leadership and strategy', 'Shared brand and standards', 'Partnerships and investments'],
+      logo: true, mono: false, interim: true,
+      colors: [
+        { name: 'Midnight navy', hex: '#0A1A2F', use: 'Primary backgrounds' },
+        { name: 'Parva gold', hex: '#C9A25E', use: 'Accents, headings, lines' },
+        { name: 'Champagne', hex: '#EADBA6', use: 'Highlights on dark' },
+        { name: 'Black', hex: '#000000', use: 'Logo badge' },
+      ],
+      website: 'parvarealty.ae',
+    },
+    {
+      slug: 'parva-realty',
+      name: 'Parva Realty',
+      short: 'PR',
+      role: 'Real estate',
+      sector: 'Real estate and property investment advisory',
+      tagline: 'Beyond Transactions. Building Relationships.',
+      description: 'A Dubai-based real estate brokerage and advisory business helping clients navigate property opportunities in one of the world’s most dynamic real estate markets.',
+      offerings: ['Residential property sales', 'Property investment consultation', 'Off-plan investment opportunities', 'Market insights and property selection', 'Commercial property advisory', 'Transaction coordination and ownership support'],
+      logo: true, mono: true, interim: false,
+      colors: [
+        { name: 'Realty gold', hex: '#F1DC7A', use: 'Logo on dark backgrounds' },
+        { name: 'Deep gold', hex: '#B08A2E', use: 'Logo on light backgrounds' },
+        { name: 'Black', hex: '#000000', use: 'Primary background' },
+        { name: 'Ivory', hex: '#FAF6E9', use: 'Light backgrounds' },
+      ],
+      website: 'parvarealty.ae',
+    },
+    {
+      slug: 'diago-finance',
+      name: 'Diago Finance',
+      short: 'DF',
+      role: 'Financial education',
+      sector: 'Financial markets education and learning',
+      tagline: 'Build Your Future',
+      description: 'Making financial markets education more accessible, practical and relevant through structured learning, market awareness and platform education.',
+      offerings: ['Financial markets education', 'Trading concepts and market analysis', 'Forex, commodities and indices awareness', 'Trading platform familiarization', 'Risk awareness and decision-making', 'Structured learning and development'],
+      logo: true, mono: true, interim: false,
+      colors: [
+        { name: 'Diago crimson', hex: '#AB0505', use: 'Primary brand colour' },
+        { name: 'Deep maroon', hex: '#5F0101', use: 'Gradients, shadows' },
+        { name: 'Growth gold', hex: '#F1BB17', use: 'Arrow, highlights' },
+        { name: 'Charcoal', hex: '#1A1A1A', use: 'Text' },
+      ],
+      website: '',
+    },
+    {
+      slug: 'gray-tigers-security',
+      name: 'Gray Tigers Security',
+      short: 'GT',
+      role: 'Security',
+      sector: 'Professional security solutions',
+      tagline: 'Safety Today. Security Always.',
+      description: 'Professional security solutions designed to support the safety of people, properties, events and business operations — founded on vigilance, professionalism, discipline and trust.',
+      offerings: ['Personal and close-protection security', 'Corporate and commercial security', 'Event security and crowd management', 'Property and asset protection', 'Security planning and risk assessment', 'Security monitoring and operational support'],
+      logo: true, mono: false, interim: true,
+      colors: [
+        { name: 'Tiger green', hex: '#03563F', use: 'Primary brand colour' },
+        { name: 'Steel gray', hex: '#7B8585', use: 'Secondary, uniforms' },
+        { name: 'Silver', hex: '#E9ECED', use: 'Light backgrounds' },
+        { name: 'Jungle dark', hex: '#1C2D2A', use: 'Text, dark backgrounds' },
+      ],
+      website: '',
+    },
+    {
+      slug: 'parva-it',
+      name: 'Parva IT',
+      short: 'IT',
+      role: 'Technology',
+      sector: 'Digital platforms and business technology',
+      tagline: 'Connecting Businesses. Simplifying Processes. Enabling Growth.',
+      description: 'The technology division building digital capabilities that support efficient operations and evolving business needs — including the Parva PMS investor portal, CRM and HR platforms.',
+      offerings: ['Digital platforms and business applications', 'Workflow and process automation', 'Systems integration and operational efficiency', 'Information security and reliable infrastructure', 'Technology-led business solutions'],
+      logo: true, mono: true, interim: false, wide: true,
+      extra: [['light', 'For light backgrounds'], ['mark', 'Icon only [P]']],
+      colors: [
+        { name: 'Bracket gold', hex: '#BEA45A', use: 'Primary — brackets and subtitle' },
+        { name: 'Ivory', hex: '#F1EBDC', use: 'Wordmark and P on dark backgrounds' },
+        { name: 'Jet black', hex: '#060606', use: 'Primary background' },
+        { name: 'Deep gold', hex: '#8C6D2C', use: 'Gold on light backgrounds' },
+        { name: 'Midnight navy', hex: '#0A1A2F', use: 'Shared with group' },
+      ],
+      website: '',
+    },
+    {
+      slug: 'parva-events',
+      name: 'Parva Events',
+      short: 'PE',
+      role: 'Business engagement',
+      sector: 'Events, networking and partnerships',
+      tagline: 'Opportunities to connect.',
+      description: 'Business engagement through events, networking and partnerships — bringing clients, investors and partners together.',
+      offerings: ['Corporate and investor events', 'Networking and partnership forums', 'Celebrity and leadership conversations', 'Event production and hospitality'],
+      logo: true, mono: true, interim: false,
+      colors: [
+        { name: 'Liquid gold', hex: '#E8B53E', use: 'Primary — taken from the logo' },
+        { name: 'Highlight gold', hex: '#FADA67', use: 'Highlights and accents' },
+        { name: 'Deep gold', hex: '#A67C00', use: 'Logo and text on light backgrounds' },
+        { name: 'Onyx black', hex: '#000000', use: 'Primary background' },
+        { name: 'Midnight navy', hex: '#0A1A2F', use: 'Shared with group' },
+      ],
+      website: '',
+    },
+  ],
+
+  fonts: [
+    { role: 'Display headings', family: 'Playfair Display', weights: '500 / 600 / 700', sample: 'Building Today. Expanding Tomorrow.', css: "'Playfair Display', serif", url: 'https://fonts.google.com/specimen/Playfair+Display' },
+    { role: 'Labels and wordmarks', family: 'Cinzel', weights: '500 / 600', sample: 'OUR VISION · OUR MISSION', css: "'Cinzel', serif", url: 'https://fonts.google.com/specimen/Cinzel' },
+    { role: 'Body and UI text', family: 'Inter', weights: '400 / 500 / 600', sample: 'Parva Group is a diversified business group operating across the UAE and India.', css: "'Inter', sans-serif", url: 'https://fonts.google.com/specimen/Inter' },
+  ],
+};

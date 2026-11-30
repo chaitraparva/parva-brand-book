@@ -1,0 +1,10 @@
+{
+  "name": "parva-brand-book",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Parva Group brand book portal",
+  "dependencies": {
+    "@vercel/blob": "^2.9.0"
+  }
+}

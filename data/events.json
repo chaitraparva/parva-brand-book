@@ -1,0 +1,108 @@
+{
+  "events": [
+    {
+      "id": "parva-group-x-mahesh-bhupathi-2026",
+      "title": "Parva Group Welcomes Mahesh Bhupathi",
+      "company": "parva-group",
+      "category": "Leadership conversation",
+      "date": "2026-11-14",
+      "venue": "Taj West End",
+      "city": "Bengaluru",
+      "summary": "A conversation at the intersection of sport, business and impact.",
+      "description": "Parva Group hosted 12-time Grand Slam champion Mahesh Bhupathi for an evening conversation with Founder & Chairman Neelesh H.P. The session introduced the Parva Group story — one group, multiple possibilities — and presented each business: Parva Realty, Diago Finance, Gray Tigers Security, the Parva IT division and the Parva PMS investor portal.",
+      "guests": [
+        {
+          "name": "Mahesh Bhupathi",
+          "role": "12-Time Grand Slam Champion"
+        },
+        {
+          "name": "Neelesh H.P.",
+          "role": "Founder & Chairman, Parva Group"
+        }
+      ],
+      "highlights": [
+        "Introduced the Parva Group vision, mission and core values",
+        "Presented all group businesses on one stage",
+        "Unveiled the Parva PMS investor portal",
+        "Shared the group's strategic priorities across the UAE and India"
+      ],
+      "cover": "assets/events/mahesh-bhupathi-2026/slide-01.jpg",
+      "photos": [
+        {
+          "src": "assets/events/mahesh-bhupathi-2026/slide-01.jpg",
+          "caption": "Parva Group welcomes Mahesh Bhupathi"
+        },
+        {
+          "src": "assets/events/mahesh-bhupathi-2026/slide-02.jpg",
+          "caption": "One Group. Multiple Possibilities."
+        },
+        {
+          "src": "assets/events/mahesh-bhupathi-2026/slide-03.jpg",
+          "caption": "Built on Purpose. Driven by Vision."
+        },
+        {
+          "src": "assets/events/mahesh-bhupathi-2026/slide-04.jpg",
+          "caption": "Different Industries. One Vision."
+        },
+        {
+          "src": "assets/events/mahesh-bhupathi-2026/slide-05.jpg",
+          "caption": "Parva Realty — Building Wealth Through Real Estate"
+        },
+        {
+          "src": "assets/events/mahesh-bhupathi-2026/slide-06.jpg",
+          "caption": "Diago Finance — Empowering Financial Understanding"
+        },
+        {
+          "src": "assets/events/mahesh-bhupathi-2026/slide-07.jpg",
+          "caption": "Diago Finance — Building Financially Informed Futures"
+        },
+        {
+          "src": "assets/events/mahesh-bhupathi-2026/slide-08.jpg",
+          "caption": "Parva PMS Portal — Bringing Clarity to the Digital Experience"
+        },
+        {
+          "src": "assets/events/mahesh-bhupathi-2026/slide-09.jpg",
+          "caption": "Parva IT — Technology That Enables Progress"
+        },
+        {
+          "src": "assets/events/mahesh-bhupathi-2026/slide-10.jpg",
+          "caption": "Gray Tigers Security — Protecting What Matters Most"
+        },
+        {
+          "src": "assets/events/mahesh-bhupathi-2026/slide-11.jpg",
+          "caption": "An Ecosystem Built Around Real Needs"
+        },
+        {
+          "src": "assets/events/mahesh-bhupathi-2026/slide-12.jpg",
+          "caption": "Different Strengths. One Common Purpose."
+        },
+        {
+          "src": "assets/events/mahesh-bhupathi-2026/slide-13.jpg",
+          "caption": "Building Today. Expanding Tomorrow."
+        },
+        {
+          "src": "assets/events/mahesh-bhupathi-2026/slide-14.jpg",
+          "caption": "A Relationship Beyond the First Conversation"
+        },
+        {
+          "src": "assets/events/mahesh-bhupathi-2026/slide-15.jpg",
+          "caption": "The Future Is Built Together."
+        }
+      ],
+      "files": [
+        {
+          "label": "Event presentation (PDF)",
+          "href": "assets/presentations/parva-group-x-mahesh-bhupathi.pdf"
+        }
+      ],
+      "videos": [],
+      "tags": [
+        "Flagship",
+        "Bengaluru",
+        "Leadership"
+      ],
+      "status": "published",
+      "source": "code"
+    }
+  ]
+}

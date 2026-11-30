@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Events admin — Parva Group Brand Book</title>
+<meta name="robots" content="noindex" />
+<link rel="icon" href="assets/logos/parva-group-thumb.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+<style>
+  .adm{max-width:1100px;margin:0 auto;padding:32px 20px 80px}
+  .adm h1{font-size:34px}
+  .status{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 24px}
+  .st{font-size:13px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+  .st.ok{color:#067647;border-color:#A6F4C5;background:#ECFDF3}.st.no{color:#B42318;border-color:#FECDCA;background:#FEF3F2}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+  @media (max-width:700px){.grid2,.grid3{grid-template-columns:1fr}}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:20px}
+  .panel h2{font-size:22px}
+  .form label{font-size:13.5px}
+  .guest-row{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-bottom:8px}
+  .media{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-top:10px}
+  .m{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--paper)}
+  .m img{aspect-ratio:16/10;object-fit:cover;width:100%}
+  .m .mi{padding:8px;display:flex;flex-direction:column;gap:6px}
+  .m input{font-size:12.5px;padding:6px 8px}
+  .m .mb{display:flex;gap:6px}
+  .m .mb button{flex:1;font-size:12px;padding:6px;border-radius:8px;border:1px solid var(--line);background:var(--card);cursor:pointer;color:var(--ink)}
+  .m.cover{outline:3px solid var(--gold)}
+  .drop{border:2px dashed var(--line);border-radius:14px;padding:24px;text-align:center;color:var(--ink-2);cursor:pointer}
+  .drop.over{border-color:var(--gold);background:var(--paper-2)}
+  .evrow{display:flex;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+  .evrow:last-child{border:0}
+  .evrow img{width:110px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:#000}
+  .evrow .t{flex:1;min-width:0}
+  .evrow .t b{display:block}
+  .evrow .t small{color:var(--ink-2)}
+  .progress{height:6px;border-radius:6px;background:var(--paper-2);overflow:hidden;margin-top:8px;display:none}
+  .progress i{display:block;height:100%;width:0;background:var(--gold);transition:width .2s}
+  pre.code{background:#0A1A2F;color:#EADBA6;padding:16px;border-radius:12px;overflow:auto;font-size:12.5px;max-height:360px}
+  .login{max-width:420px;margin:60px auto}
+  .hidden{display:none!important}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brandmark" href="index.html"><img src="assets/logos/parva-group-thumb.png" alt="" width="36" height="36" /><span><b>Parva Group</b><small>Events admin</small></span></a>
+  <div class="topactions" style="margin-left:auto"><a class="btn small ghost" href="index.html#events">← Back to brand book</a></div>
+</header>
+
+<main class="adm">
+  <section id="loginView" class="login panel">
+    <p class="eyebrow">Admin access</p>
+    <h1>Manage events</h1>
+    <p class="hint">Enter the admin password to add, edit or remove events. Ask the IT team if you don't have it.</p>
+    <form id="loginForm" class="form">
+      <label>Admin password<input type="password" id="pw" autocomplete="current-password" required /></label>
+      <button class="btn gold" type="submit">Log in</button>
+      <p id="loginMsg" class="hint"></p>
+    </form>
+    <div class="status" id="status"></div>
+    <details><summary class="hint">Storage not connected yet?</summary>
+      <p class="hint">You can still prepare an event here in <b>offline mode</b>: fill the form, then copy the generated JSON into <code>data/events.json</code> and push to GitHub.</p>
+      <button class="btn small" id="offlineBtn" type="button">Use offline mode</button>
+    </details>
+  </section>
+
+  <div id="app" class="hidden">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px">
+      <div><p class="eyebrow">Events admin</p><h1 style="margin:0">Event records</h1></div>
+      <div class="btnrow" style="margin:0"><button class="btn gold" id="newBtn">+ New event</button><button class="btn" id="logoutBtn">Log out</button></div>
+    </div>
+    <div class="status" id="status2"></div>
+
+    <section class="panel" id="listPanel">
+      <h2>All events</h2>
+      <div id="evList"><p class="hint">Loading…</p></div>
+    </section>
+
+    <section class="panel hidden" id="editPanel">
+      <h2 id="editTitle">New event</h2>
+      <form id="evForm" class="form" onsubmit="return false">
+        <input type="hidden" name="id" />
+        <label>Event title *<input name="title" required placeholder="Parva Realty Investor Meet 2027" /></label>
+        <div class="grid3">
+          <label>Company *<select name="company" id="fCompany"></select></label>
+          <label>Category<input name="category" list="cats" placeholder="Investor meet" /><datalist id="cats"><option>Leadership conversation</option><option>Investor meet</option><option>Property launch</option><option>Workshop / seminar</option><option>Award / celebration</option><option>Team outing</option><option>CSR activity</option><option>Expo / exhibition</option></datalist></label>
+          <label>Status<select name="status"><option value="published">Published</option><option value="draft">Draft (hidden)</option></select></label>
+        </div>
+        <div class="grid3">
+          <label>Date *<input type="date" name="date" required /></label>
+          <label>Venue<input name="venue" placeholder="Taj West End" /></label>
+          <label>City<input name="city" placeholder="Bengaluru" /></label>
+        </div>
+        <label>One-line summary<input name="summary" maxlength="300" placeholder="A short line shown on the event card" /></label>
+        <label>Full description<textarea name="description" rows="5"></textarea></label>
+        <div><b style="font-size:14px">Guests and speakers</b><div id="guests" style="margin-top:8px"></div><button class="btn small" type="button" id="addGuest">+ Add guest</button></div>
+        <div class="grid2">
+          <label>Highlights (one per line)<textarea name="highlights" rows="4"></textarea></label>
+          <label>Video links (one per line — YouTube, Drive…)<textarea name="videos" rows="4"></textarea></label>
+        </div>
+        <label>Tags (comma separated)<input name="tags" placeholder="Flagship, Dubai, Investors" /></label>
+
+        <div>
+          <b style="font-size:14px">Photos</b>
+          <div class="drop" id="drop">Drop photos here or <u>tap to choose</u><br /><small>JPG / PNG — resized automatically. Star a photo to make it the cover.</small><input type="file" id="photoInput" accept="image/*" multiple hidden /></div>
+          <div class="progress" id="prog"><i></i></div>
+          <div class="media" id="media"></div>
+          <label style="margin-top:10px">…or add a photo by URL<div style="display:flex;gap:8px"><input id="photoUrl" placeholder="https://…" style="flex:1" /><button class="btn small" type="button" id="addUrl">Add</button></div></label>
+        </div>
+        <div>
+          <b style="font-size:14px">Files (presentation, brochure, press release)</b>
+          <div id="files" style="margin:8px 0"></div>
+          <input type="file" id="fileInput" accept=".pdf,.pptx,.zip,image/*" />
+          <p class="hint">Max 4 MB per file. For bigger files, upload to Google Drive and paste the link below.</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap"><input id="fileLabel" placeholder="Label, e.g. Event deck" /><input id="fileUrl" placeholder="https://drive.google.com/…" style="flex:1" /><button class="btn small" type="button" id="addFileUrl">Add link</button></div>
+        </div>
+
+        <div class="btnrow">
+          <button class="btn gold" id="saveBtn" type="button">Save event</button>
+          <button class="btn" id="cancelBtn" type="button">Cancel</button>
+          <button class="btn" id="jsonBtn" type="button">Show JSON (for data/events.json)</button>
+        </div>
+        <p id="saveMsg" class="hint"></p>
+        <pre class="code hidden" id="jsonOut"></pre>
+      </form>
+    </section>
+  </div>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="js/platform.js"></script>
+<script src="js/data.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>
